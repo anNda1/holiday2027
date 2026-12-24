@@ -1,245 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Season's Greetings 2027 | CS TECH Ai</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #7f1d1d 100%);
-    font-family: 'Segoe UI', Georgia, serif;
-    color: #162447;
-    padding: 20px;
-    overflow-x: hidden;
-    position: relative;
-  }
-  body::before, body::after {
-    content: "";
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.45;
-    pointer-events: none;
-    z-index: 0;
-  }
-  body::before {
-    width: 340px;
-    height: 340px;
-    background: #f59e0b;
-    top: -60px;
-    left: -60px;
-  }
-  body::after {
-    width: 380px;
-    height: 380px;
-    background: #ef4444;
-    bottom: -80px;
-    right: -60px;
-  }
-  .card {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 560px;
-    background: linear-gradient(180deg, #ffffff 0%, #fffdf8 65%, #fef6e4 100%);
-    border: 2px solid rgba(251, 191, 36, 0.65);
-    border-radius: 22px;
-    padding: 0 0 42px 0;
-    text-align: center;
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
-    overflow: hidden;
-  }
-  .top-ribbon {
-    height: 8px;
-    background: linear-gradient(90deg, #dc2626, #f59e0b, #10b981, #2563eb, #dc2626);
-    background-size: 200% 100%;
-    animation: shimmerBar 6s linear infinite;
-  }
-  @keyframes shimmerBar {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
-  }
-  .logo-wrap {
-    background: #ffffff;
-    padding: 28px 24px 20px;
-    border-bottom: 1px solid #f3e8d2;
-    margin-bottom: 26px;
-    display: flex;
-    justify-content: center;
-  }
-  .brand-logo {
-    width: 260px;
-    max-width: 85%;
-    height: auto;
-    display: block;
-  }
-  .card-body {
-    padding: 0 36px;
-  }
-  .greeting-recipient {
-    display: inline-block;
-    background: linear-gradient(90deg, rgba(220, 38, 38, 0.08), rgba(37, 99, 235, 0.08));
-    border: 1px solid rgba(217, 119, 6, 0.25);
-    padding: 6px 18px;
-    border-radius: 999px;
-    font-size: 17px;
-    color: #b45309;
-    letter-spacing: 0.3px;
-    margin-bottom: 14px;
-    font-weight: 600;
-  }
-  h1 {
-    font-size: 30px;
-    font-weight: 700;
-    background: linear-gradient(135deg, #b91c1c 0%, #1e3a8a 60%, #047857 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    line-height: 1.3;
-    margin-bottom: 8px;
-  }
-  .sub {
-    font-size: 13px;
-    color: #d97706;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 28px;
-  }
-  .seal-btn {
-    position: relative;
-    z-index: 2;
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
-    border: 3px solid #fbbf24;
-    background: linear-gradient(135deg, #dc2626 0%, #991b1b 45%, #1d4ed8 100%);
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    box-shadow: 0 12px 28px rgba(220, 38, 38, 0.35), 0 0 0 6px rgba(251, 191, 36, 0.18);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-  }
-  .seal-btn:hover {
-    transform: scale(1.07);
-    box-shadow: 0 16px 34px rgba(37, 99, 235, 0.4), 0 0 0 8px rgba(251, 191, 36, 0.28);
-  }
-  .seal-hint { margin-top: 14px; font-size: 13px; color: #92400e; font-weight: 500; }
-  .message-box {
-    display: none;
-    animation: fadeUp 0.7s ease forwards;
-    margin-top: 8px;
-    padding: 22px 20px;
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid #fde68a;
-    border-radius: 14px;
-  }
-  .message-box p {
-    font-size: 16px;
-    line-height: 1.75;
-    color: #1f2937;
-    margin-bottom: 16px;
-  }
-  .sign {
-    font-weight: 700;
-    color: #1e3a8a;
-    font-size: 16px;
-  }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  canvas { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
-</style>
-</head>
-<body>
-<canvas id="sparkles"></canvas>
-<div class="card">
-  <div class="top-ribbon"></div>
-  <div class="logo-wrap">
-    <img src="logo.png" alt="CS TECH Ai - Enhancing Possibilities" class="brand-logo">
-  </div>
+Sub CreateHolidayDraftsNoImage()
+    Dim olApp As Object, olMail As Object
+    Dim lastRow As Long, i As Long
+    Dim salutation As String, custName As String, emailAddr As String
+    Dim fullGreeting As String, encodedGreeting As String, cardUrl As String
+    Dim baseUrl As String
 
-  <div class="card-body">
-    <div class="greeting-recipient" id="recipientLine">Dear Valued Partner,</div>
-    <h1>Merry Christmas &amp;<br>Happy New Year 2027</h1>
-    <div class="sub">✨ Season's Greetings ✨</div>
+    baseUrl = "https://github.io"
+    Set olApp = CreateObject("Outlook.Application")
+    lastRow = Cells(Rows.Count, 3).End(-4162).Row ' Column C = Email
 
-    <div id="sealWrap">
-      <button class="seal-btn" onclick="openCard()">
-        <span>Tap to</span>
-        <span>Unseal</span>
-      </button>
-      <div class="seal-hint">Click the festive seal to reveal your 2027 wish</div>
-    </div>
+    For i = 2 To lastRow
+        salutation = Trim(Cells(i, 1).Value)
+        custName = Trim(Cells(i, 2).Value)
+        emailAddr = Trim(Cells(i, 3).Value)
 
-    <div class="message-box" id="messageBox">
-      <p>As we celebrate this festive season and welcome <strong>2027</strong>, thank you for your continued trust, collaboration, and partnership with <strong style="white-space: nowrap;">CS TECH Ai</strong>.</p>
-      <p>May the coming year bring you and your team new milestones, lasting prosperity, and boundless possibilities.</p>
-      <div class="sign">Warmest Wishes,<br>Team CS TECH Ai</div>
-    </div>
-  </div>
-</div>
+        If emailAddr <> "" And InStr(emailAddr, "@") > 1 Then
+            fullGreeting = Trim(salutation & " " & custName) & ","
+            encodedGreeting = WorksheetFunction.EncodeURL(Trim(salutation & " " & custName))
+            cardUrl = baseUrl & "?name=" & encodedGreeting
 
-<script>
-  const params = new URLSearchParams(window.location.search);
-  const rawGreeting = params.get('name');
-  if (rawGreeting && rawGreeting.trim() !== '') {
-    const clean = rawGreeting.trim().replace(/,+$/, '');
-    document.getElementById('recipientLine').textContent = clean + ',';
-  }
+            Set olMail = olApp.CreateItem(0)
+            With olMail
+                .To = emailAddr
+                .Subject = "Season's Greetings & Best Wishes for 2027 | CS TECH Ai"
+                .HTMLBody = "<div style='font-family:Segoe UI, Arial, sans-serif; color:#1f2937; max-width:560px;'>" & _
+                            "<p style='font-size:15px;'>" & fullGreeting & "</p>" & _
+                            "<p style='font-size:15px; line-height:1.6;'>Warmest wishes for a Merry Christmas and a prosperous New Year 2027 from all of us at <b style='white-space:nowrap;'>CS TECH Ai</b>!</p>" & _
+                            "<div style='border:2px solid #fbbf24; border-radius:16px; background:#fffdf8; padding:28px 24px; text-align:center; margin:20px 0;'>" & _
+                            "<img src='https://github.io' alt='CS TECH Ai' style='width:210px; height:auto; margin-bottom:14px;'><br>" & _
+                            "<div style='font-size:20px; font-weight:700; color:#1e3a8a; margin-bottom:6px;'>Merry Christmas &amp; Happy New Year 2027</div>" & _
+                            "<div style='font-size:13px; color:#b45309; margin-bottom:18px;'>We have prepared a personalized interactive wish for you</div>" & _
+                            "<a href='" & cardUrl & "' target='_blank' style='display:inline-block; background:#dc2626; color:#ffffff; text-decoration:none; padding:12px 26px; border-radius:999px; font-weight:700; font-size:14px;'>Tap to Unseal Your Greeting &rarr;</a>" & _
+                            "</div>" & _
+                            "<p style='font-size:15px;'>Warm regards,<br><b>CS TECH Ai Team</b></p>" & _
+                            "</div>"
+                .Save ' Saves to Outlook Drafts folder for verification
+            End With
+        End If
+    Next i
 
-  function openCard() {
-    document.getElementById('sealWrap').style.display = 'none';
-    document.getElementById('messageBox').style.display = 'block';
-    launchSparkles();
-  }
-
-  function launchSparkles() {
-    const c = document.getElementById('sparkles');
-    const ctx = c.getContext('2d');
-    c.width = window.innerWidth;
-    c.height = window.innerHeight;
-    const colors = ['#fbbf24', '#ef4444', '#3b82f6', '#10b981', '#ec4899', '#f97316'];
-    const pieces = Array.from({ length: 110 }, () => ({
-      x: Math.random() * c.width,
-      y: Math.random() * c.height - c.height,
-      w: Math.random() * 8 + 4,
-      h: Math.random() * 5 + 3,
-      d: Math.random() * 2.5 + 1.5,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      tilt: Math.random() * Math.PI
-    }));
-    let frames = 0;
-    function draw() {
-      ctx.clearRect(0, 0, c.width, c.height);
-      pieces.forEach(p => {
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.tilt);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-        p.y += p.d;
-        p.tilt += 0.05;
-        if (p.y > c.height) p.y = -10;
-      });
-      if (++frames < 260) requestAnimationFrame(draw);
-    }
-    draw();
-  }
-</script>
-</body>
-</html>
+    MsgBox "All drafts created! Check your Outlook Drafts folder, then run SendAllDrafts.", vbInformation
+End Sub
