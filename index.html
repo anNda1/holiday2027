@@ -18,7 +18,6 @@
     overflow-x: hidden;
     position: relative;
   }
-  /* Festive ambient glow circles */
   body::before, body::after {
     content: "";
     position: fixed;
@@ -55,7 +54,6 @@
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
     overflow: hidden;
   }
-  /* Top colorful festive ribbon bar */
   .top-ribbon {
     height: 8px;
     background: linear-gradient(90deg, #dc2626, #f59e0b, #10b981, #2563eb, #dc2626);
@@ -66,7 +64,6 @@
     0% { background-position: 0% 50%; }
     100% { background-position: 200% 50%; }
   }
-  /* Pure white header strip so logo looks 100% crisp */
   .logo-wrap {
     background: #ffffff;
     padding: 28px 24px 20px;
@@ -198,9 +195,10 @@
 
 <script>
   const params = new URLSearchParams(window.location.search);
-  const rawName = params.get('name');
-  if (rawName && rawName.trim() !== '') {
-    document.getElementById('recipientLine').textContent = 'Dear ' + rawName.trim() + ',';
+  const rawGreeting = params.get('name');
+  if (rawGreeting && rawGreeting.trim() !== '') {
+    const clean = rawGreeting.trim().replace(/,+$/, '');
+    document.getElementById('recipientLine').textContent = clean + ',';
   }
 
   function openCard() {
